@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv/
+venv/
+
+# ML Artifacts (large binary files)
+datacenter-agent/models/*.npy
+datacenter-agent/models/*.joblib
+datacenter-agent/models/*.pt
+datacenter-agent/models/*.json
+
+# Runtime databases
+datacenter-agent/db/
+
+# DCSIM generated data
+DCSIM/output/
+
+# Node
+frontend-react/node_modules/
+frontend-react/dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
