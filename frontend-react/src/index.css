@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+/* ═══════════════════════════════════════════════════════════════
+   DC AGENT — Retro Terminal Dark Theme
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Retro accent palette */
+  --green: #39ff14;            /* Neon terminal green */
+  --green-dim: rgba(57, 255, 20, 0.10);
+  --yellow: #ffe566;           /* Warm amber-yellow */
+  --yellow-dim: rgba(255, 229, 102, 0.10);
+  --orange: #ff8c00;           /* Dark orange */
+  --orange-dim: rgba(255, 140, 0, 0.10);
+  --red: #ff3333;              /* CRT red */
+  --red-dim: rgba(255, 51, 51, 0.10);
+  --blue: #00bfff;             /* Deep sky blue */
+  --blue-dim: rgba(0, 191, 255, 0.10);
+  --purple: #da70d6;           /* Orchid */
+  --cyan: #00ffcc;             /* Retro cyan accent */
+
+  /* Map zone colors */
+  --zone-normal: #39ff14;
+  --zone-warning: #ffe566;
+  --zone-critical: #ff8c00;
+  --zone-emergency: #ff3333;
+
+  /* Typography */
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', 'Cascadia Code', monospace;
+  --font-ui: 'Space Mono', 'IBM Plex Mono', monospace;
+
+  /* Radius & Spacing */
+  --gap: 12px;
+  --radius: 4px;
+}
+
+:root[data-theme="dark"] {
+  --bg-primary: #0b0e14;
+  --bg-secondary: rgba(14, 18, 26, 0.85);
+  --bg-panel: rgba(16, 22, 32, 0.92);
+  --bg-panel-hover: rgba(24, 32, 46, 0.95);
+  --border: rgba(57, 255, 20, 0.10);
+  --border-hover: rgba(57, 255, 20, 0.25);
+  --border-glow: rgba(0, 191, 255, 0.3);
+
+  --text-primary: #d4e0d4;
+  --text-secondary: rgba(180, 210, 180, 0.75);
+  --text-muted: rgba(140, 170, 140, 0.50);
+  
+  --scrollbar-thumb: rgba(57, 255, 20, 0.12);
+  --scrollbar-thumb-hover: rgba(57, 255, 20, 0.30);
+  
+  --glow-1: rgba(57, 255, 20, 0.04);
+  --glow-2: rgba(0, 191, 255, 0.03);
+  --glow-3: rgba(0, 255, 204, 0.02);
+}
+
+:root[data-theme="light"] {
+  /* Retro light — warm parchment/paper terminal */
+  --bg-primary: #e8e0d4;
+  --bg-secondary: rgba(218, 210, 196, 0.90);
+  --bg-panel: rgba(228, 222, 210, 0.95);
+  --bg-panel-hover: rgba(238, 232, 220, 0.98);
+  --border: rgba(80, 70, 50, 0.18);
+  --border-hover: rgba(80, 70, 50, 0.30);
+  --border-glow: rgba(0, 100, 180, 0.25);
+
+  --text-primary: #1a1a12;
+  --text-secondary: rgba(40, 38, 28, 0.72);
+  --text-muted: rgba(80, 75, 60, 0.55);
+  
+  --scrollbar-thumb: rgba(80, 70, 50, 0.20);
+  --scrollbar-thumb-hover: rgba(80, 70, 50, 0.35);
+  
+  --glow-1: rgba(57, 100, 20, 0.03);
+  --glow-2: rgba(0, 100, 180, 0.02);
+  --glow-3: rgba(0, 120, 90, 0.02);
+
+  /* Override accent colors for light mode legibility */
+  --green: #1a8a10;
+  --green-dim: rgba(26, 138, 16, 0.12);
+  --yellow: #b38600;
+  --yellow-dim: rgba(179, 134, 0, 0.12);
+  --orange: #cc6600;
+  --orange-dim: rgba(204, 102, 0, 0.12);
+  --red: #cc2200;
+  --red-dim: rgba(204, 34, 0, 0.12);
+  --blue: #006bb3;
+  --blue-dim: rgba(0, 107, 179, 0.12);
+  --purple: #8b3a8b;
+  --cyan: #008066;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Retro scanline overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Subtle CRT vignette */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.15) 100%);
+  z-index: 9998;
+  pointer-events: none;
+}
+
+/* Retro Panels */
+.ios-glass {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  transition: all 0.2s ease;
+}
+
+.ios-glass:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes pulse-badge {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+@keyframes slideIn {
+  from {
+      opacity: 0;
+      transform: translateY(-4px);
+  }
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+/* Retro blink cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}

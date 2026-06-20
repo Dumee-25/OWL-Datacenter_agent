@@ -1,0 +1,235 @@
+.injector-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+}
+
+/* Status Banner Notifications */
+.status-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    border: 1px solid transparent;
+    animation: slideIn 0.2s ease both;
+}
+
+.status-banner.success {
+    background: var(--green-dim);
+    border-color: rgba(57, 255, 20, 0.15);
+    color: var(--green);
+}
+
+.status-banner.error {
+    background: var(--red-dim);
+    border-color: rgba(255, 51, 51, 0.15);
+    color: var(--red);
+}
+
+.btn-close-banner {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.15s ease;
+}
+
+.btn-close-banner:hover {
+    opacity: 1;
+}
+
+.injector-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    height: 100%;
+}
+
+.injector-section {
+    background: rgba(57, 255, 20, 0.01);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.injector-section h3 {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.section-desc {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+/* Preset Buttons */
+.presets-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    flex: 1;
+    max-height: 320px;
+    padding-right: 4px;
+}
+
+.presets-list .btn-preset {
+    background: rgba(57, 255, 20, 0.02);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: var(--font-mono);
+}
+
+.presets-list .btn-preset:hover:not(:disabled) {
+    background: rgba(57, 255, 20, 0.05);
+    border-color: var(--border-hover);
+}
+
+.presets-list .btn-preset:active:not(:disabled) {
+    transform: scale(0.99);
+}
+
+.presets-list .btn-preset.severity-warning {
+    border-left: 3px solid var(--yellow);
+}
+.presets-list .btn-preset.severity-warning:hover:not(:disabled) {
+    border-color: var(--yellow);
+    border-left-color: var(--yellow);
+}
+
+.presets-list .btn-preset.severity-critical {
+    border-left: 3px solid var(--orange);
+}
+.presets-list .btn-preset.severity-critical:hover:not(:disabled) {
+    border-color: var(--orange);
+    border-left-color: var(--orange);
+}
+
+.presets-list .btn-preset.severity-emergency {
+    border-left: 3px solid var(--red);
+}
+.presets-list .btn-preset.severity-emergency:hover:not(:disabled) {
+    border-color: var(--red);
+    border-left-color: var(--red);
+}
+
+.preset-name {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.preset-meta {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    color: var(--text-muted);
+    margin-top: 3px;
+    letter-spacing: 0.3px;
+}
+
+/* Custom Form Fields */
+.form-group-ios {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.form-group-ios label {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+.form-group-ios select,
+.form-group-ios input {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 7px 10px;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+.form-group-ios select:focus,
+.form-group-ios input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 4px rgba(57, 255, 20, 0.12);
+}
+
+.form-row {
+    display: flex;
+    gap: 10px;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.btn-submit-inject {
+    background: var(--green-dim);
+    border: 1px solid rgba(57, 255, 20, 0.20);
+    border-radius: var(--radius);
+    color: var(--green);
+    padding: 9px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    margin-top: auto;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-submit-inject:hover:not(:disabled) {
+    background: var(--green);
+    color: #0b0e14;
+    border-color: var(--green);
+    box-shadow: 0 0 12px rgba(57, 255, 20, 0.25);
+}
+
+.btn-submit-inject:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.btn-submit-inject:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .injector-grid {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+}

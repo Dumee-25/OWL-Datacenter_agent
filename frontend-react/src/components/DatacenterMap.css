@@ -1,0 +1,139 @@
+.dc-map-container {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    user-select: none;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dc-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 6px;
+    background: var(--bg-panel);
+    padding: 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.zone {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    padding: 8px;
+    border-radius: var(--radius);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.zone:hover {
+    background: var(--bg-panel-hover);
+}
+
+.zone-normal { 
+    border-color: var(--green); 
+    color: var(--green); 
+    background: var(--green-dim);
+    box-shadow: 0 0 4px var(--green-dim) inset; 
+}
+
+.zone-warning { 
+    border-color: var(--yellow); 
+    color: var(--yellow); 
+    background: var(--yellow-dim);
+    animation: zone-breathing-warning 3s infinite ease-in-out;
+}
+
+.zone-critical { 
+    border-color: var(--orange); 
+    color: var(--orange); 
+    background: var(--orange-dim);
+    animation: zone-breathing-critical 2.5s infinite ease-in-out;
+}
+
+.zone-emergency {
+    border-color: var(--red);
+    color: var(--red);
+    background: var(--red-dim);
+    animation: zone-breathing-emergency 2s infinite ease-in-out;
+}
+
+.aisle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    letter-spacing: 4px;
+    font-size: 8px;
+    opacity: 0.5;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.aisle-hot { 
+    color: var(--red); 
+    background: linear-gradient(to right, transparent, var(--red-dim), transparent); 
+}
+.aisle-cold { 
+    color: var(--blue); 
+    background: linear-gradient(to right, transparent, var(--blue-dim), transparent); 
+}
+
+/* Breathing animations */
+@keyframes zone-breathing-warning {
+    0%, 100% {
+        box-shadow: 0 0 4px var(--yellow-dim) inset;
+        border-color: var(--yellow);
+        opacity: 0.85;
+    }
+    50% {
+        box-shadow: 0 0 10px var(--yellow-dim) inset, 0 0 6px var(--yellow-dim);
+        border-color: var(--yellow);
+        background: var(--yellow-dim);
+        opacity: 1;
+    }
+}
+
+@keyframes zone-breathing-critical {
+    0%, 100% {
+        box-shadow: 0 0 4px var(--orange-dim) inset;
+        border-color: var(--orange);
+        opacity: 0.85;
+    }
+    50% {
+        box-shadow: 0 0 14px var(--orange-dim) inset, 0 0 10px var(--orange-dim);
+        border-color: var(--orange);
+        background: var(--orange-dim);
+        opacity: 1;
+    }
+}
+
+@keyframes zone-breathing-emergency {
+    0%, 100% {
+        box-shadow: 0 0 4px var(--red-dim) inset;
+        border-color: var(--red);
+        opacity: 0.85;
+    }
+    50% {
+        box-shadow: 0 0 18px var(--red-dim) inset, 0 0 14px var(--red-dim);
+        border-color: var(--red);
+        background: var(--red-dim);
+        opacity: 1;
+    }
+}

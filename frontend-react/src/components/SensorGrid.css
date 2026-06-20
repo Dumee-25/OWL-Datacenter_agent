@@ -1,0 +1,48 @@
+.sensor-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 8px;
+}
+
+.sensor-card {
+    padding: 10px;
+    background: rgba(57, 255, 20, 0.02);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sensor-card:hover {
+    background: rgba(57, 255, 20, 0.05);
+    border-color: var(--border-hover);
+}
+
+.sensor-label {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 700;
+}
+
+.sensor-value {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--green);
+    margin-top: 4px;
+}
+
+.sensor-unit {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 400;
+}
