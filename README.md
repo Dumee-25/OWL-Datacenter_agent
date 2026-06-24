@@ -908,10 +908,10 @@ No failure in the AI layer crashes the system silently. Missing API key → temp
 
 ## 📄 License
 
-Internal project — NSBM Green University, Department of Data Science.
+Internal project — 
 
 ---
 
 <p align="center">
-  <sub>Built with 🦉 by the OWL Team — NSBM Artificial Intelligence Association</sub>
+  <sub>Built with 🦉 by the Dumindu</sub>
 </p>
